@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #e0f2fe;
+  --color-primary-100: #bae6fd;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+}
+
+@layer base {
+  body {
+    @apply text-slate-100 antialiased bg-slate-900;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* Deep space radial background as seen in the mockup */
+    background: radial-gradient(circle at top center, #1e3a8a 0%, #020617 60%, #000000 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Glassmorphic Panel Variations */
+.glass-panel {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl relative overflow-hidden;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+/* Specific glows for active cards to match the mockup */
+.glass-glow-card {
+  @apply backdrop-blur-xl bg-white/5 relative overflow-hidden rounded-2xl transition-all duration-300;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(147, 197, 253, 0.15);
+}
+.glass-glow-card:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Glowing Buttons matching the 'Upload Image' / 'Analyze Image' buttons */
+.glow-button {
+  @apply relative overflow-hidden rounded-full font-medium text-white flex items-center justify-center gap-2;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%), rgba(29, 78, 216, 0.5);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  transition: all 0.3s ease;
+}
+.glow-button:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), rgba(37, 99, 235, 0.6);
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  transform: scale(1.02);
+}
+
+/* Animations for AI Attention Map */
+@keyframes scan {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(300px); opacity: 0; }
+}
+
+@keyframes tilt {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+.animate-tilt {
+  animation: tilt 10s infinite linear;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+}
+
+.gradient-text-blue {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(90deg, #93c5fd 0%, #3b82f6 100%);
+}
